@@ -1,0 +1,207 @@
+/* ===== Reset & Base ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-page:       #1a6ed8;
+  --bg-display:    #2d7ee8;
+  --bg-keypad:     #111111;
+  --btn-num:       #222222;
+  --btn-num-hover: #2e2e2e;
+  --btn-num-active:#1a1a1a;
+  --btn-op:        #1a6ed8;
+  --btn-op-hover:  #2d7ee8;
+  --btn-op-active: #155bbf;
+  --btn-util:      #2a2a2a;
+  --btn-util-hover:#363636;
+  --text-display:  #ffffff;
+  --text-num:      #ffffff;
+  --text-op:       #ffffff;
+  --shadow-card:   0 30px 80px rgba(0,0,0,0.45);
+  --radius-card:   28px;
+  --radius-btn:    50%;
+  --font:          'Outfit', sans-serif;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: var(--font);
+  background: radial-gradient(ellipse at 30% 20%, #3a8bf5 0%, #1a6ed8 40%, #1259b8 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* ===== Wrapper ===== */
+.calc-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+/* ===== Calculator Shell ===== */
+.calculator {
+  width: min(360px, 92vw);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  background: var(--bg-keypad);
+}
+
+/* ===== Display ===== */
+.display {
+  background: linear-gradient(160deg, #3a8bf5 0%, #1e72df 60%, #1259b8 100%);
+  padding: 28px 28px 22px 28px;
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: 6px;
+  position: relative;
+  overflow: hidden;
+}
+
+.display::before {
+  content: '';
+  position: absolute;
+  top: -60px; left: -40px;
+  width: 220px; height: 220px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.expression {
+  color: rgba(255,255,255,0.55);
+  font-size: clamp(13px, 3.5vw, 16px);
+  font-weight: 300;
+  letter-spacing: 0.03em;
+  min-height: 20px;
+  word-break: break-all;
+  text-align: right;
+  transition: opacity 0.2s;
+}
+
+.result {
+  color: var(--text-display);
+  font-size: clamp(36px, 10vw, 52px);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  word-break: break-all;
+  text-align: right;
+  transition: transform 0.1s ease, opacity 0.15s ease;
+}
+
+.result.pop {
+  transform: scale(0.93);
+  opacity: 0.7;
+}
+
+/* ===== Keypad ===== */
+.keypad {
+  background: var(--bg-keypad);
+  padding: 20px 18px 24px 18px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 13px;
+}
+
+/* ===== Buttons ===== */
+.btn {
+  font-family: var(--font);
+  font-size: clamp(15px, 4.5vw, 20px);
+  font-weight: 400;
+  border: none;
+  cursor: pointer;
+  outline: none;
+  color: var(--text-num);
+  border-radius: var(--radius-btn);
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Ripple effect */
+.btn::after {
+  content: '';
+  position: absolute;
+  width: 100%; height: 100%;
+  background: rgba(255,255,255,0.12);
+  border-radius: 50%;
+  transform: scale(0);
+  opacity: 0;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+.btn:active::after {
+  transform: scale(1.5);
+  opacity: 1;
+  transition: 0s;
+}
+
+/* Number buttons */
+.btn-num {
+  background: var(--btn-num);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+.btn-num:hover  { background: var(--btn-num-hover); box-shadow: 0 6px 16px rgba(0,0,0,0.4); }
+.btn-num:active { background: var(--btn-num-active); transform: scale(0.94); }
+
+/* Operator buttons */
+.btn-op {
+  background: var(--btn-op);
+  box-shadow: 0 4px 14px rgba(26,110,216,0.45);
+}
+.btn-op:hover  { background: var(--btn-op-hover); box-shadow: 0 6px 18px rgba(26,110,216,0.6); }
+.btn-op:active { background: var(--btn-op-active); transform: scale(0.94); }
+
+/* Utility buttons (C, %, backspace) */
+.btn-util {
+  background: var(--btn-util);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+.btn-util:hover  { background: var(--btn-util-hover); }
+.btn-util:active { transform: scale(0.94); }
+
+/* Zero button — wider pill */
+.btn-zero {
+  grid-column: span 2;
+  border-radius: 50px;
+  aspect-ratio: unset;
+  justify-content: flex-start;
+  padding-left: 28px;
+}
+
+/* Equal button */
+.btn-equal {
+  font-size: clamp(18px, 5vw, 24px);
+  font-weight: 500;
+}
+
+/* ===== Responsive tweaks ===== */
+@media (max-width: 380px) {
+  .keypad { gap: 10px; padding: 16px 14px 20px 14px; }
+  .display { padding: 22px 20px 18px 20px; min-height: 140px; }
+}
+
+@media (min-width: 600px) {
+  .calculator { width: 380px; }
+  .keypad { gap: 15px; padding: 22px 22px 28px 22px; }
+}
